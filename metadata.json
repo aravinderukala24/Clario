@@ -1,0 +1,6 @@
+{
+  "name": "Clario",
+  "description": "AI-powered code explainer for beginners that finds errors, explains why they happen, steps through dry runs, and lets you test fixes in-browser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

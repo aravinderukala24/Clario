@@ -1,0 +1,171 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Clario learner profile and interface preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the welcome banner.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email address (private to the owner).",
+          "minLength": 3,
+          "maxLength": 256
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional profile photo URL.",
+          "maxLength": 1024
+        },
+        "preferredTheme": {
+          "type": "string",
+          "enum": ["dark", "light"],
+          "description": "User theme preference."
+        },
+        "preferredLevel": {
+          "type": "string",
+          "enum": ["eli10", "beginner", "intermediate"],
+          "description": "Default explanation depth level."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "preferredTheme", "preferredLevel", "createdAt", "updatedAt"]
+    },
+    "Doubt": {
+      "title": "Doubt",
+      "description": "A saved code explanation session with structured analysis, dry runs, and follow-up chat.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document ID matching the Firestore document key.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the doubt owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Auto-generated short summary title of the doubt.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "language": {
+          "type": "string",
+          "description": "Programming language detected or chosen.",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "skillLevel": {
+          "type": "string",
+          "enum": ["eli10", "beginner", "intermediate"],
+          "description": "Selected explanation depth."
+        },
+        "inputType": {
+          "type": "string",
+          "enum": ["code", "image"],
+          "description": "Whether the doubt came from pasted code or an uploaded screenshot."
+        },
+        "originalCode": {
+          "type": "string",
+          "description": "Original source code submitted or extracted from image.",
+          "maxLength": 32000
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Firebase Storage download URL if uploaded as a screenshot.",
+          "maxLength": 2048
+        },
+        "userDoubt": {
+          "type": "string",
+          "description": "Optional user description of their confusion.",
+          "maxLength": 2000
+        },
+        "result": {
+          "type": "object",
+          "description": "Structured AI analysis JSON containing error, fix, dry runs, and line-by-line guide.",
+          "properties": {
+            "language": {
+              "type": "string",
+              "maxLength": 48
+            },
+            "hasError": {
+              "type": "boolean"
+            }
+          }
+        },
+        "messages": {
+          "type": "array",
+          "description": "Follow-up chat history messages (bounded to 60 entries)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "language",
+        "skillLevel",
+        "inputType",
+        "originalCode",
+        "imageUrl",
+        "userDoubt",
+        "result",
+        "messages",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profile and learner preferences."
+    },
+    "/users/{userId}/doubts/{doubtId}": {
+      "schema": {
+        "$ref": "#/entities/Doubt"
+      },
+      "description": "Saved user code analysis doubts, dry runs, and follow-up chats."
+    }
+  }
+}
